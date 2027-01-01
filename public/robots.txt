@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lumorarozan-star.github.io/LUMORA.Site/sitemap.xml

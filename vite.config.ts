@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // Relative base ensures GitHub Pages subpath deployments (e.g. /lumora-site/) resolve assets cleanly.
+    // Relative base ensures GitHub Pages subpath deployment (/LUMORA.Site/) and root previews both resolve assets cleanly.
     base: './',
     plugins: [
       react(),

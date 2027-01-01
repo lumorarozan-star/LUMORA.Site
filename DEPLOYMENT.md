@@ -14,7 +14,9 @@ Official Android APK download website for **LUMORA**, developed by **ROZAN**.
 ├── public/
 │   ├── app-icon.jpg            # Public icon (used for favicon & apple-touch-icon)
 │   ├── favicon.svg             # Crisp vector favicon
-│   └── og-image.jpg            # Open Graph / social preview image (Instagram, YouTube, X)
+│   ├── og-image.jpg            # Open Graph / social preview image (1376 × 768)
+│   ├── robots.txt              # Allows crawling and references sitemap.xml
+│   └── sitemap.xml             # Canonical homepage sitemap for Google Search
 ├── src/
 │   ├── assets/images/          # Bundled app icon, hero texture, OG card
 │   ├── components/             # Header, HeroSection, AppInfoStrip, FeaturesSection, PrivacySection, Footer, LumoraLogo
@@ -33,7 +35,7 @@ Official Android APK download website for **LUMORA**, developed by **ROZAN**.
 
 ## Deploy to GitHub Pages (₹0)
 
-1. Push this project to a GitHub repository (for example, `lumora-site`).
+1. Push this project to a GitHub repository (for example, `LUMORA.Site`).
 2. Add a GitHub Actions workflow at `.github/workflows/deploy.yml`:
    ```yaml
    name: Deploy LUMORA SITE to GitHub Pages
@@ -64,7 +66,21 @@ Official Android APK download website for **LUMORA**, developed by **ROZAN**.
            uses: actions/deploy-pages@v4
    ```
 3. In your repository settings: **Settings → Pages → Source: GitHub Actions**.
-4. For best social previews on Instagram and YouTube, replace `./og-image.jpg` inside `index.html` with your full absolute URL (e.g. `https://lumorarozan-star.github.io/lumora-site/og-image.jpg`).
+4. If your deployed GitHub Pages URL differs from `https://lumorarozan-star.github.io/LUMORA.Site/` (for example, a different repository name or custom domain), update that URL in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, and JSON-LD), `public/sitemap.xml`, and `public/robots.txt`.
+
+## Google Search Console Verification & Indexing
+
+After deploying to GitHub Pages (so your live URL returns HTTP 200):
+
+1. Open [Google Search Console](https://search.google.com/search-console) and sign in.
+2. Add a new property using **URL prefix** and enter your exact deployed URL (including the trailing slash), e.g.:
+   `https://lumorarozan-star.github.io/LUMORA.Site/`
+3. Choose **one** verification method:
+   - **HTML file (easiest for GitHub Pages):** Download the `googleXXXXXXXX.html` file provided by Search Console, place it inside `public/`, rebuild and push to GitHub Pages, wait for deployment to finish, then click **Verify**.
+   - **HTML tag:** Copy the `<meta name="google-site-verification" content="..." />` tag provided by Search Console, paste it inside `<head>` of `index.html`, rebuild and push to GitHub Pages, wait for deployment to finish, then click **Verify**.
+4. Once verified, open **Sitemaps** in the left menu, enter `sitemap.xml`, and click **Submit**.
+5. Open **URL Inspection**, enter `https://lumorarozan-star.github.io/LUMORA.Site/`, and click **Request Indexing**.
+6. Wait for Google to crawl and index the page (usually days to a few weeks; Search Console reports status once crawling completes).
 
 ## Replace Official App Icon / Logo
 
