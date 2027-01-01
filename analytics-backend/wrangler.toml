@@ -1,0 +1,12 @@
+name = "lumora-private-analytics"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Replace with your deployed GitHub Pages origin (no trailing slash).
+ALLOWED_ORIGIN = "https://lumorarozan-star.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lumora_analytics"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

@@ -1,0 +1,6 @@
+{
+  "name": "LUMORA SITE",
+  "description": "Official download website for LUMORA, your personal digital library for Android. Developed by ROZAN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
